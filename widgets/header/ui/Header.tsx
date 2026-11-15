@@ -34,7 +34,7 @@ export function Header({ user }: HeaderProps) {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/85 backdrop-blur-xl transition-all duration-300">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="flex h-20 items-center justify-between">
-          {/* Logo */}
+          {/* 로고 */}
           <Link href="/" className="group flex items-center gap-2">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-transform duration-300 group-hover:scale-105">
               <House size={22} />
@@ -44,7 +44,7 @@ export function Header({ user }: HeaderProps) {
             </span>
           </Link>
 
-          {/* Desktop Nav */}
+          {/* 데스크톱 내비게이션 */}
           <nav className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <Link
@@ -66,7 +66,7 @@ export function Header({ user }: HeaderProps) {
             </button>
           </nav>
 
-          {/* Right side */}
+          {/* 오른쪽 영역 */}
           <div className="flex items-center gap-3">
             {user ? (
               <div className="hidden items-center gap-3 sm:flex">
@@ -87,7 +87,7 @@ export function Header({ user }: HeaderProps) {
               </div>
             )}
 
-            {/* Mobile menu button */}
+            {/* 모바일 메뉴 버튼 */}
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -99,7 +99,7 @@ export function Header({ user }: HeaderProps) {
           </div>
         </div>
 
-        {/* Mobile Nav */}
+        {/* 모바일 내비게이션 */}
         {mobileOpen && (
           <div className="flex flex-col gap-1 border-t border-border py-4 md:hidden">
             {navLinks.map((link) => (

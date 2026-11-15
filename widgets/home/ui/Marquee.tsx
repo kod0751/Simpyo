@@ -34,7 +34,7 @@ export function Marquee() {
         </p>
       </div>
       <div className="relative flex whitespace-nowrap">
-        {/* Duplicated for a seamless loop */}
+        {/* 루프 */}
         <MarqueeItems />
         <MarqueeItems />
       </div>

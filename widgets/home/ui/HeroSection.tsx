@@ -10,12 +10,12 @@ export async function HeroSection() {
 
   return (
     <section className="relative flex min-h-screen items-center overflow-x-clip pt-32 pb-24">
-      {/* Abstract warm background shape */}
+      {/* 배경 */}
       <div className="pointer-events-none absolute top-0 right-0 h-200 w-200 -translate-y-1/2 translate-x-1/3 rounded-full bg-brand-100 opacity-60 blur-3xl" />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-16 lg:grid-cols-12">
-          {/* Left content */}
+          {/* 왼쪽 콘텐츠 */}
           <div className="reveal active z-10 flex flex-col justify-center lg:col-span-6">
             <div className="mb-8 inline-flex w-max items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-1.5 text-xs font-semibold tracking-widest text-brand-700 uppercase shadow-sm">
               <Leaf size={14} className="text-accent-500" />
@@ -36,7 +36,7 @@ export async function HeroSection() {
             <HeroSearch />
           </div>
 
-          {/* Right visual */}
+          {/* 오른쪽 비주얼 */}
           <div className="relative lg:col-span-6">
             <div className="animate-float relative aspect-4/5 overflow-hidden rounded-[2.5rem] shadow-premium">
               {featured?.image ? (

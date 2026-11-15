@@ -32,7 +32,7 @@ export function MyPagePreview() {
     <section id="mypage" className="overflow-hidden bg-white py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-20 lg:grid-cols-2">
-          {/* Text content */}
+          {/* 텍스트 콘텐츠 */}
           <div className="reveal active order-2 lg:order-1">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-3 py-1.5 text-xs font-semibold tracking-widest text-brand-800 uppercase">
               <CircleUser size={14} />
@@ -68,11 +68,11 @@ export function MyPagePreview() {
             </ul>
           </div>
 
-          {/* Visual cascade */}
+          {/* 겹쳐진 카드 비주얼 */}
           <div className="reveal delay-200 active relative order-1 flex h-125 items-center justify-center lg:order-2">
             <div className="absolute h-112.5 w-112.5 rounded-full bg-brand-50 opacity-60" />
 
-            {/* Back card */}
+            {/* 뒤쪽 카드 */}
             <div className="absolute w-[320px] -translate-x-12 -translate-y-8 rotate-[-4deg] rounded-3xl border border-brand-100 bg-white p-6 opacity-70 shadow-xl">
               <div className="mb-5 flex items-center gap-3">
                 <div className="h-12 w-12 rounded-full bg-brand-100" />
@@ -87,7 +87,7 @@ export function MyPagePreview() {
               </div>
             </div>
 
-            {/* Front card */}
+            {/* 앞쪽 카드 */}
             <div className="absolute z-10 w-85 translate-x-4 translate-y-4 rounded-3xl border border-brand-100 bg-white p-7 shadow-premium transition-transform duration-500 hover:scale-[1.02]">
               <div className="mb-6 flex items-center justify-between border-b border-brand-100 pb-5">
                 <div className="flex items-center gap-3">

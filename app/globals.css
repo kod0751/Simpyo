@@ -224,7 +224,7 @@
   }
 }
 
-/* Scroll reveal animation */
+/* 스크롤 애니메이션 */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -248,7 +248,7 @@
   transition-delay: 300ms;
 }
 
-/* noise overlay */
+/* 노이즈 오버레이 */
 .noise-overlay {
   position: fixed;
   inset: 0;
