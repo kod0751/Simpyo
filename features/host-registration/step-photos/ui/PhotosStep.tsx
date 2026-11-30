@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { ImagePlus, X } from "lucide-react";
-import Image from "next/image";
+import { FilePreviewImage } from "@/shared/ui/FilePreviewImage";
 
 interface PhotosStepProps {
   photos: File[];
@@ -69,10 +69,9 @@ export function PhotosStep({
               key={`${file.name}-${index}`}
               className="group relative aspect-square overflow-hidden rounded-2xl border border-brand-100"
             >
-              <Image
-                src={URL.createObjectURL(file)}
+              <FilePreviewImage
+                file={file}
                 alt={`숙소 사진 ${index + 1}`}
-                fill
                 className="h-full w-full object-cover"
               />
               <button

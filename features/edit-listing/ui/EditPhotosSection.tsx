@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { ImagePlus, X } from "lucide-react";
+import { FilePreviewImage } from "@/shared/ui/FilePreviewImage";
 
 interface EditPhotosSectionProps {
   existingImages: string[];
@@ -77,10 +79,12 @@ export function EditPhotosSection({
               key={url}
               className="group relative aspect-square overflow-hidden rounded-2xl border border-brand-100"
             >
-              <img
+              <Image
                 src={url}
                 alt={`기존 사진 ${index + 1}`}
-                className="h-full w-full object-cover"
+                fill
+                sizes="(min-width: 640px) 240px, 50vw"
+                className="object-cover"
               />
               <button
                 type="button"
@@ -102,8 +106,8 @@ export function EditPhotosSection({
               key={`${file.name}-${index}`}
               className="group relative aspect-square overflow-hidden rounded-2xl border border-brand-100 ring-2 ring-brand-300"
             >
-              <img
-                src={URL.createObjectURL(file)}
+              <FilePreviewImage
+                file={file}
                 alt={`새 사진 ${index + 1}`}
                 className="h-full w-full object-cover"
               />
