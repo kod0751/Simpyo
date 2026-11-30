@@ -103,7 +103,7 @@ export function ReviewSection() {
               </p>
               <div className="flex items-center gap-4">
                 <Image
-                  src={review.avatar || "/placeholder.svg"}
+                  src={review.avatar}
                   alt={review.name}
                   width={48}
                   height={48}

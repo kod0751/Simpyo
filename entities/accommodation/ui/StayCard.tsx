@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Star, Heart } from "lucide-react";
+import { Star, Heart, Images } from "lucide-react";
 import Image from "next/image";
 import { Stay } from "../model/types";
 
@@ -20,14 +20,20 @@ export function StayCard({ stay, liked = false, onToggleLike }: StayCardProps) {
 
   return (
     <Link href={`/listings/${stay.id}`} className="group flex flex-col">
-      <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-premium">
-        <Image
-          src={stay.images[0] || "/placeholder.svg"}
-          alt={stay.name}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+      <div className="relative aspect-4/3 overflow-hidden rounded-3xl bg-brand-100 shadow-premium">
+        {stay.images[0] ? (
+          <Image
+            src={stay.images[0]}
+            alt={stay.name}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-brand-400">
+            <Images size={36} />
+          </div>
+        )}
         {stay.superhost && (
           <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-900 backdrop-blur-sm">
             슈퍼호스트

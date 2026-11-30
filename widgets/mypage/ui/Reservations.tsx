@@ -4,6 +4,7 @@ import {
   ArrowRight,
   CalendarX,
   Heart,
+  Images,
 } from "lucide-react";
 import Link from "next/link";
 import type { BookingWithListing } from "@/entities/booking/model/types";
@@ -91,13 +92,20 @@ export function Reservations({
             <div className="premium-card-inner flex h-full flex-col gap-2 p-2 md:flex-row">
               {upcoming ? (
                 <>
-                  <div className="relative aspect-square w-full overflow-hidden rounded-[1.5rem] md:aspect-auto md:w-1/2">
-                    <Image
-                      src={upcoming.listing.images[0] ?? "/placeholder.svg"}
-                      alt={upcoming.listing.name}
-                      fill
-                      className="h-full w-full object-cover transition-transform duration-[1.5s] hover:scale-105"
-                    />
+                  <div className="relative aspect-square w-full overflow-hidden rounded-[1.5rem] bg-brand-100 md:aspect-auto md:w-1/2">
+                    {upcoming.listing.images[0] ? (
+                      <Image
+                        src={upcoming.listing.images[0]}
+                        alt={upcoming.listing.name}
+                        fill
+                        sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"
+                        className="h-full w-full object-cover transition-transform duration-[1.5s] hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-brand-400">
+                        <Images size={36} />
+                      </div>
+                    )}
                     <div className="absolute inset-0 bg-linear-to-t from-brand-950/80 via-transparent to-transparent" />
                     <div className="absolute top-4 left-4">
                       <span className="rounded-full bg-white px-3 py-1.5 text-xs font-bold tracking-widest text-brand-900 uppercase shadow-lg">
@@ -245,14 +253,20 @@ export function Reservations({
                   href={`/listings/${recentWishlist.listing_id}`}
                   className="premium-card-inner group flex h-full cursor-pointer gap-2 bg-white p-2"
                 >
-                  <div className="relative w-1/3 overflow-hidden rounded-xl">
-                    <img
-                      src={
-                        recentWishlist.listing.images[0] ?? "/placeholder.svg"
-                      }
-                      alt={recentWishlist.listing.name}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
+                  <div className="relative w-1/3 overflow-hidden rounded-xl bg-brand-100">
+                    {recentWishlist.listing.images[0] ? (
+                      <Image
+                        src={recentWishlist.listing.images[0]}
+                        alt={recentWishlist.listing.name}
+                        fill
+                        sizes="(min-width: 1024px) 160px, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-brand-400">
+                        <Images size={22} />
+                      </div>
+                    )}
                     <div className="absolute inset-0 bg-black/10" />
                   </div>
                   <div className="flex w-2/3 flex-col justify-center p-3">
