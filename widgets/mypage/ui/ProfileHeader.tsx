@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Star } from "lucide-react";
 import type { Profile } from "@/entities/profile/model/types";
 import { NotificationBell } from "@/features/notifications/ui/NotificationBell";
@@ -19,11 +20,20 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
         <div className="flex flex-col items-center justify-between gap-8 md:flex-row md:items-end">
           <div className="flex items-center gap-6">
             <div className="relative">
-              <img
-                src={profile.avatar_url || "/images/default-avatar.png"}
-                alt={`${profile.name ?? "사용자"} 프로필 사진`}
-                className="h-24 w-24 rounded-full border-4 border-white object-cover shadow-xl shadow-brand-900/10 md:h-32 md:w-32"
-              />
+              {profile.avatar_url ? (
+                <Image
+                  src={profile.avatar_url}
+                  alt={`${profile.name ?? "사용자"} 프로필 사진`}
+                  width={128}
+                  height={128}
+                  preload
+                  className="h-24 w-24 rounded-full border-4 border-white object-cover shadow-xl shadow-brand-900/10 md:h-32 md:w-32"
+                />
+              ) : (
+                <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-white bg-brand-100 text-3xl font-bold text-brand-500 shadow-xl shadow-brand-900/10 md:h-32 md:w-32 md:text-4xl">
+                  {(profile.name ?? "게").charAt(0)}
+                </div>
+              )}
               {profile.is_superhost && (
                 <div
                   className="absolute right-0 bottom-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-brand-900 text-white shadow-sm"

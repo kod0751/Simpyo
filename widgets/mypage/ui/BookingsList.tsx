@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarDays, MapPin, CalendarX, Phone } from "lucide-react";
+import Image from "next/image";
+import { CalendarDays, MapPin, CalendarX, Phone, Images } from "lucide-react";
 import type { BookingWithListing } from "@/entities/booking/model/types";
 import { isCancellable } from "@/entities/booking/lib/isCancellable";
 import { CancelBookingButton } from "@/features/manage-booking/ui/CancelBookingButton";
@@ -79,11 +80,21 @@ export function BookingsList({ bookings, hostPhones = {} }: BookingsListProps) {
               key={booking.id}
               className="flex flex-col gap-4 rounded-2xl border border-brand-200/50 bg-white p-4 transition-colors hover:border-brand-300 sm:flex-row sm:items-center"
             >
-              <img
-                src={booking.listing.images[0] ?? "/placeholder.svg"}
-                alt={booking.listing.name}
-                className="h-28 w-full rounded-xl object-cover sm:h-20 sm:w-28"
-              />
+              <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-xl bg-brand-100 sm:h-20 sm:w-28">
+                {booking.listing.images[0] ? (
+                  <Image
+                    src={booking.listing.images[0]}
+                    alt={booking.listing.name}
+                    fill
+                    sizes="(min-width: 640px) 112px, 100vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-brand-400">
+                    <Images size={24} />
+                  </div>
+                )}
+              </div>
 
               <div className="flex-1">
                 <div className="mb-1 flex items-center gap-2">

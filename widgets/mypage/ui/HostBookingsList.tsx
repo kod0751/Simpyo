@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { CalendarDays, Users, CalendarX, Phone } from "lucide-react";
 import type { HostBooking } from "@/entities/booking/model/types";
 import {
@@ -144,10 +145,12 @@ export function HostBookingsList({ bookings }: HostBookingsListProps) {
               >
                 <div className="flex items-center gap-3 sm:w-48 sm:shrink-0">
                   {booking.guest.avatar_url ? (
-                    <img
+                    <Image
                       src={booking.guest.avatar_url}
                       alt={booking.guest.name ?? "게스트"}
-                      className="h-11 w-11 rounded-full object-cover"
+                      width={44}
+                      height={44}
+                      className="h-11 w-11 shrink-0 rounded-full object-cover"
                     />
                   ) : (
                     <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-500">

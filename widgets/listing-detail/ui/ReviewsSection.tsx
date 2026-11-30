@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Star } from "lucide-react";
 import type { ReviewWithGuest } from "@/entities/review/model/types";
 
@@ -43,9 +44,11 @@ export function ReviewsSection({
               <div key={review.id} className="space-y-4">
                 <div className="flex items-center gap-4">
                   {review.guest.avatar_url ? (
-                    <img
+                    <Image
                       src={review.guest.avatar_url}
                       alt={review.guest.name ?? "게스트"}
+                      width={48}
+                      height={48}
                       className="h-12 w-12 rounded-full object-cover"
                     />
                   ) : (

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import Image from "next/image";
+import { Images, Loader2 } from "lucide-react";
 import type { ReviewableBooking } from "@/entities/review/model/types";
 import { StarRatingInput } from "./StarRatingInput";
 import { useCreateReview } from "../model/useCreateReview";
@@ -48,11 +49,19 @@ export function ReviewForm({ booking, guestId }: ReviewFormProps) {
   return (
     <div className="space-y-8">
       <div className="flex items-center gap-4 rounded-2xl border border-brand-100 bg-brand-50/50 p-4">
-        <img
-          src={booking.listing.images[0] ?? "/placeholder.svg"}
-          alt={booking.listing.name}
-          className="h-16 w-16 rounded-xl object-cover"
-        />
+        {booking.listing.images[0] ? (
+          <Image
+            src={booking.listing.images[0]}
+            alt={booking.listing.name}
+            width={64}
+            height={64}
+            className="h-16 w-16 shrink-0 rounded-xl object-cover"
+          />
+        ) : (
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-400">
+            <Images size={22} />
+          </div>
+        )}
         <div>
           <h2 className="font-bold text-brand-900">{booking.listing.name}</h2>
           <p className="text-sm text-brand-500">
