@@ -1,13 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Star, ArrowLeft, ArrowRight } from "lucide-react";
+import { Star } from "lucide-react";
 import { getFeaturedReviews } from "@/entities/review/api/getFeaturedReviews";
 import { maskName } from "@/shared/lib/name";
+import { ReviewCarousel } from "./ReviewCarousel";
 
+// 데스크톱 기준 3개씩 3화면
+const REVIEW_COUNT = 9;
+// 처음 보이는 3개만 순서대로 나타나는 애니메이션
 const REVEAL_DELAYS = ["delay-100", "delay-200", "delay-300"];
 
 export async function ReviewSection() {
-  const reviews = await getFeaturedReviews();
+  const reviews = await getFeaturedReviews(REVIEW_COUNT);
 
   // 보여줄 후기가 없으면 섹션 자체를 숨긴다
   if (reviews.length === 0) return null;
@@ -27,37 +31,21 @@ export async function ReviewSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="reveal active mb-16 items-end justify-between md:flex">
-          <div className="max-w-2xl">
-            <h2 className="mb-4 text-4xl leading-[1.2] font-bold break-keep md:text-5xl">
-              쉼터를 경험한
-              <br />
-              여행자들의 이야기
-            </h2>
-            <p className="text-lg break-keep text-brand-300">
-              가족 여행부터 혼자만의 힐링 여행까지. 실제 이용 고객들이 남긴
-              생생한 후기를 확인하세요.
-            </p>
-          </div>
-          <div className="mt-8 flex gap-3 md:mt-0">
-            <button
-              type="button"
-              aria-label="이전 후기"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 transition-all hover:bg-white/10 active:scale-95"
-            >
-              <ArrowLeft size={20} />
-            </button>
-            <button
-              type="button"
-              aria-label="다음 후기"
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand-900 transition-all hover:scale-105 active:scale-95"
-            >
-              <ArrowRight size={20} />
-            </button>
-          </div>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3">
+        <ReviewCarousel
+          header={
+            <div className="max-w-2xl">
+              <h2 className="mb-4 text-4xl leading-[1.2] font-bold break-keep md:text-5xl">
+                쉼터를 경험한
+                <br />
+                여행자들의 이야기
+              </h2>
+              <p className="text-lg break-keep text-brand-300">
+                가족 여행부터 혼자만의 힐링 여행까지. 실제 이용 고객들이 남긴
+                생생한 후기를 확인하세요.
+              </p>
+            </div>
+          }
+        >
           {reviews.map((review, index) => {
             // 메인 화면은 누구나 보므로 이름은 성만 보여준다
             const guestName = review.guest.name
@@ -68,7 +56,7 @@ export async function ReviewSection() {
               <Link
                 key={review.id}
                 href={`/listings/${review.listing.id}`}
-                className={`reveal ${REVEAL_DELAYS[index % REVEAL_DELAYS.length]} active flex flex-col rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md transition-colors hover:bg-white/10`}
+                className={`reveal ${REVEAL_DELAYS[index] ?? ""} active flex w-full flex-col rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md transition-colors hover:bg-white/10`}
               >
                 <div
                   className="mb-6 flex gap-1"
@@ -113,7 +101,7 @@ export async function ReviewSection() {
               </Link>
             );
           })}
-        </div>
+        </ReviewCarousel>
       </div>
     </section>
   );
